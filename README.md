@@ -8,14 +8,13 @@
 
 ## 프로젝트
 
-- (프로젝트 이름) — 간단한 설명
-- (프로젝트 이름) — 간단한 설명
+- [whybuy](whybuy) — 주문 직전에 "왜 사는지" 근거를 남기게 하고, 이후 결과와 대조해 보여주는 모의투자 웹 서비스. Next.js + Supabase + 한국투자증권(KIS) Open API + Gemini AI. ([배포](https://whybuy-gray.vercel.app))
 
 ## 기술 스택
 
-- Language:
-- Framework:
-- Tools:
+- Language: TypeScript
+- Framework: Next.js, React
+- Tools: Supabase, Vercel, Gemini API
 
 ## 연락처
 
