@@ -2,7 +2,9 @@
 
 > 주문 직전에 "왜 사는지"를 반드시 적게 하고, 그 근거들을 한 화면에서 되돌아보게 만드는 모의투자 웹 서비스입니다.
 
-**배포 주소** — https://whybuy-gray.vercel.app
+**배포 주소** — https://whybuy.ai-agent-develop.cloud (Docker 셀프호스팅, 네이버클라우드)
+
+> Vercel → Docker 전환 작업 로그: [Docker 배포 전환 기획서](KIS-Web-Agent-Notes/08_Deploy/01_docker_migration.md), [실제 작업 기록](https://github.com/jjh7757/TIL/blob/master/vercel실습/왜샀어/Docker배포전환.md) (TIL 저장소). 롤백용 기존 배포는 https://whybuy-gray.vercel.app 에 당분간 유지됩니다.
 
 투자를 막 시작한 사람은 뉴스·소문·감으로 일단 사고, 나중엔 왜 샀는지 기억하지 못해 같은 실수를 반복합니다. 이 서비스는 근거를 고르지 않으면 주문 버튼이 잠기고, 나중에 "그때 얼마였고 왜 샀는지 → 지금 어떻게 됐는지"를 한 줄로 대조해 보여줍니다.
 
@@ -35,7 +37,7 @@
 |---|---|
 | 프레임워크 | Next.js 16.3.0 (App Router), React 19.2.8, TypeScript 5 |
 | 스타일 | Tailwind CSS v4 (`@tailwindcss/postcss`) |
-| 배포 | Vercel (`vercel.json`으로 리전을 한국 `icn1`에 고정 — KIS 왕복 지연 단축) |
+| 배포 | Docker 셀프호스팅(네이버클라우드 Micro Server, Caddy 리버스 프록시·HTTPS) — KIS 레이트리밋 큐를 프로세스 전역 단일 인스턴스로 유지하기 위해 Vercel 서버리스에서 전환. 이전 배포는 Vercel(`vercel.json`으로 리전을 한국 `icn1`에 고정) |
 | DB·인증 | Supabase (PostgreSQL + RLS, Google OAuth) — `@supabase/ssr` 0.12.4 |
 | AI | Google Gemini `gemini-3.5-flash` — SDK 없이 `generateContent` REST 직접 호출 |
 | 외부 데이터 | KIS Open API(모의투자), DART 공시 API, Google 뉴스 RSS |
